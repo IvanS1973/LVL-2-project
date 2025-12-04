@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Personal Dashboard</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <header class="app-header">
+      <div class="header-main">
+        <div>
+          <h1 class="app-title">My Dashboard</h1>
+          <p class="app-subtitle">Everything I need in one place.</p>
+        </div>
+        <div class="header-time">
+          <span id="currentDate"></span>
+          <span class="time-separator">·</span>
+          <span id="currentTime"></span>
+        </div>
+      </div>
+      <p class="greeting" id="greetingText"></p>
+
+      <nav class="nav">
+        <button class="nav__btn nav__btn--active" data-section="home">Home</button>
+        <button class="nav__btn" data-section="weather">Weather</button>
+        <button class="nav__btn" data-section="tasks">Tasks</button>
+        <button class="nav__btn" data-section="notes">Notes</button>
+        <button class="nav__btn" data-section="contact">Contact</button>
+      </nav>
+    </header>
+
+    <main class="app-main">
+
+      <!-- Home -->
+      <section id="home" class="section section--active">
+        <div class="section-grid">
+
+          <article class="card">
+            <header class="card__header">
+              <div>
+                <h2 class="card__title">Quick Overview</h2>
+                <p class="card__subtitle">A simple look at what this app does.</p>
+              </div>
+            </header>
+            <ul class="card__list">
+              <li>See the time and greeting above.</li>
+              <li>Check the weather by city.</li>
+              <li>Add tasks for today or this week.</li>
+              <li>Write down quick notes.</li>
+              <li>Test a simple contact form.</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <header class="card__header">
+              <div>
+                <h2 class="card__title">Mini Tasks</h2>
+                <p class="card__subtitle">A preview of today's and weekly tasks.</p>
+              </div>
+            </header>
+            <ul id="miniTaskList" class="mini-task-list"></ul>
+            <p class="card__hint">Edit everything in the Tasks tab.</p>
+          </article>
+
+        </div>
+      </section>
+
+      <!-- Weather -->
+      <section id="weather" class="section">
+        <div class="section-grid">
+          <article class="card">
+            <header class="card__header">
+              <div>
+                <h2 class="card__title">Weather</h2>
+                <p class="card__subtitle">Search the weather by city.</p>
+              </div>
+            </header>
+
+            <label class="field-label" for="cityInput">City</label>
+            <div class="inline-form">
+              <input type="text" id="cityInput" class="field-input" placeholder="Miami, Tokyo, etc.">
+              <button class="btn" id="getWeatherBtn">Get Weather</button>
+            </div>
+
+            <div id="weatherResult" class="weather-result"></div>
+            <div id="weatherError" class="message message--error"></div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Tasks -->
+      <section id="tasks" class="section">
+        <div class="section-grid">
+
+          <!-- Today -->
+          <article class="card">
+            <header class="card__header">
+              <div>
+                <h2 class="card__title">Today’s Tasks</h2>
+                <p class="card__subtitle">What I want to finish today.</p>
+              </div>
+            </header>
+
+            <label class="field-label" for="taskInput">New Task</label>
+            <div class="inline-form">
+              <input type="text" id="taskInput" class="field-input" placeholder="Example: Workout">
+              <button class="btn" id="addTaskBtn">Add</button>
+            </div>
+
+            <ul id="taskList" class="task-list"></ul>
+          </article>
+
+          <!-- Weekly -->
+          <article class="card">
+            <header class="card__header">
+              <div>
+                <h2 class="card__title">Weekly Tasks</h2>
+                <p class="card__subtitle">Goals for the week.</p>
+              </div>
+            </header>
+
+            <label class="field-label" for="weeklyTaskInput">New Weekly Task</label>
+            <div class="inline-form">
+              <input type="text" id="weeklyTaskInput" class="field-input" placeholder="Example: Study">
+              <input type="date" id="weeklyTaskDate" class="field-input">
+              <button class="btn" id="addWeeklyTaskBtn">Add</button>
+            </div>
+
+            <ul id="weeklyTaskList" class="task-list"></ul>
+          </article>
+
+        </div>
+      </section>
+
+      <!-- Notes -->
+      <section id="notes" class="section">
+        <div class="section-grid">
+          <article class="card">
+            <header class="card__header">
+              <div>
+                <h2 class="card__title">Notes</h2>
+                <p class="card__subtitle">Write anything here.</p>
+              </div>
+            </header>
+
+            <textarea id="notesTextarea" class="field-textarea" placeholder="Type here..."></textarea>
+
+            <div class="notes-actions">
+              <button class="btn" id="saveNotesBtn">Save</button>
+              <button class="btn btn--secondary" id="clearNotesBtn">Clear</button>
+              <span id="notesStatus" class="notes-status"></span>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Contact -->
+      <section id="contact" class="section">
+        <div class="section-grid">
+          <article class="card">
+            <header class="card__header">
+              <div>
+                <h2 class="card__title">Contact</h2>
+                <p class="card__subtitle">Simple form with validation.</p>
+              </div>
+            </header>
+
+            <form id="contactForm" class="contact-form" novalidate>
+              <div class="form-row">
+                <label class="field-label" for="contactName">Name</label>
+                <input type="text" id="contactName" class="field-input" placeholder="Your name">
+              </div>
+
+              <div class="form-row">
+                <label class="field-label" for="contactEmail">Email</label>
+                <input type="email" id="contactEmail" class="field-input" placeholder="you@example.com">
+              </div>
+
+              <div class="form-row">
+                <label class="field-label" for="contactMessage">Message</label>
+                <textarea id="contactMessage" class="field-textarea" placeholder="Write something..."></textarea>
+              </div>
+
+              <div class="form-row form-row--actions">
+                <button type="submit" class="btn">Send</button>
+                <button type="button" id="contactResetBtn" class="btn btn--secondary">Reset</button>
+              </div>
+            </form>
+
+            <div id="contactStatus" class="message"></div>
+          </article>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
